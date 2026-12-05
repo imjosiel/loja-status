@@ -277,7 +277,7 @@ export function HeroOrbitalShowcase({
           href="#vitrine"
           className="group flex items-center gap-3 rounded-full pr-3 transition-transform duration-200 hover:-translate-y-0.5"
         >
-          <span className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full ring-1 ring-[#D2AF46]/60 shadow-sm">
+          <span className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full ring-1 ring-[#F1DE7F]/60 shadow-sm">
             <Image
               src="/status-logo.jpg"
               alt="Selo Loja Status"

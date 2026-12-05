@@ -213,7 +213,7 @@ export function NewProductForm({
         </div>
 
         {duplicateSlugs && (
-          <p className="mt-2 text-xs font-semibold text-[#8A6A1F]">
+          <p className="mt-2 text-xs font-semibold text-[#8A6E22]">
             Cada cor precisa de um slug diferente.
           </p>
         )}

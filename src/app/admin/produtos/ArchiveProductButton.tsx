@@ -42,7 +42,7 @@ export function ArchiveProductButton({
           <button
             type="submit"
             disabled={pending}
-            className="cursor-pointer rounded-full bg-[#8A6A1F] px-3 py-1.5 text-[10px] font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+            className="cursor-pointer rounded-full bg-[#8A6E22] px-3 py-1.5 text-[10px] font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
           >
             {pending ? "Aguarde..." : `Confirmar: ${confirmLabel}`}
           </button>
@@ -58,13 +58,13 @@ export function ArchiveProductButton({
         <button
           type="button"
           onClick={() => setConfirming(true)}
-          className="cursor-pointer rounded-full border border-[#E4DCC8] px-3 py-1.5 text-[10px] font-semibold text-[#4A463A] transition-colors hover:border-[#8A6A1F] hover:text-[#8A6A1F]"
+          className="cursor-pointer rounded-full border border-[#E4DCC8] px-3 py-1.5 text-[10px] font-semibold text-[#4A463A] transition-colors hover:border-[#8A6E22] hover:text-[#8A6E22]"
         >
           {label}
         </button>
       )}
       {state.message && (
-        <span className="text-[10px] font-semibold text-[#8A6A1F]">{state.message}</span>
+        <span className="text-[10px] font-semibold text-[#8A6E22]">{state.message}</span>
       )}
     </div>
   );

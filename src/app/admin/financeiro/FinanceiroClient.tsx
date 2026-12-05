@@ -202,7 +202,7 @@ export function FinanceiroClient({
             {saving ? "Salvando..." : "Salvar evento"}
           </button>
           {message && (
-            <span className="text-[11px] font-semibold text-[#8A6A1F]">{message}</span>
+            <span className="text-[11px] font-semibold text-[#8A6E22]">{message}</span>
           )}
         </div>
       </div>

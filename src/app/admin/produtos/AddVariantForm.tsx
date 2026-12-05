@@ -25,9 +25,9 @@ export function AddVariantForm({
   const [colorName, setColorName] = useState("");
   const [colorSlug, setColorSlug] = useState("");
   const [slugTouched, setSlugTouched] = useState(false);
-  const [swatchHex, setSwatchHex] = useState("#D2AF46");
+  const [swatchHex, setSwatchHex] = useState("#F1DE7F");
   const [atmosphere, setAtmosphere] = useState<Atmosphere>(() =>
-    deriveAtmosphere("#D2AF46")
+    deriveAtmosphere("#F1DE7F")
   );
   const [imageName, setImageName] = useState("");
   const [preview, setPreview] = useState<string | null>(null);
@@ -189,7 +189,7 @@ export function AddVariantForm({
                 setColorSuggested(false);
               }}
               className={input}
-              placeholder="#D2AF46"
+              placeholder="#F1DE7F"
             />
           </div>
           {colorSuggested && (

@@ -465,7 +465,7 @@ export function EditorialCatalog({
                         {/* Rating Summary */}
                         <div className="mt-3 flex items-center gap-2 text-xs text-mocha">
                           <span className="inline-flex items-center gap-1 font-semibold text-espresso">
-                            <Star className="h-3.5 w-3.5 fill-[#D2AF46] text-[#D2AF46]" />
+                            <Star className="h-3.5 w-3.5 fill-[#8A6E22] text-[#8A6E22]" />
                             {detailProduct.rating.toFixed(1)}
                           </span>
                           <span>·</span>

@@ -58,7 +58,7 @@ export function VariantEditor({
         <span className="tabular-price text-[10px] text-[#6E6858]">
           {active.length} {active.length === 1 ? "tamanho" : "tamanhos"}
           {removedCount > 0 && (
-            <span className="ml-1 text-[#8A6A1F]">
+            <span className="ml-1 text-[#8A6E22]">
               · {removedCount} para descartar
             </span>
           )}
@@ -147,7 +147,7 @@ export function VariantEditor({
                       )
                     }
                     aria-label={`Marcar tamanho ${size.label || index + 1} da cor ${variant.colorName} para descartar`}
-                    className="cursor-pointer rounded-md px-1 py-1 text-xs text-[#9A927E] transition-colors hover:bg-[#8A6A1F]/10 hover:text-[#8A6A1F]"
+                    className="cursor-pointer rounded-md px-1 py-1 text-xs text-[#9A927E] transition-colors hover:bg-[#8A6E22]/10 hover:text-[#8A6E22]"
                   >
                     ×
                   </button>
@@ -214,16 +214,16 @@ export function VariantEditor({
         <div className="mt-4 flex flex-wrap items-center gap-3">
           {imageName && <span className="text-[10px] text-[#6E6858]">{imageName}</span>}
           {cutError && (
-            <span className="text-[10px] font-semibold text-[#8A6A1F]">{cutError}</span>
+            <span className="text-[10px] font-semibold text-[#8A6E22]">{cutError}</span>
           )}
           {hasDuplicate && (
-            <span className="text-[10px] font-semibold text-[#8A6A1F]">Rótulos repetidos ou vazios.</span>
+            <span className="text-[10px] font-semibold text-[#8A6E22]">Rótulos repetidos ou vazios.</span>
           )}
           {invalidQty && (
-            <span className="text-[10px] font-semibold text-[#8A6A1F]">Quantidade inválida.</span>
+            <span className="text-[10px] font-semibold text-[#8A6E22]">Quantidade inválida.</span>
           )}
           {state.message && (
-            <span className="text-[10px] font-semibold text-[#8A6A1F]">{state.message}</span>
+            <span className="text-[10px] font-semibold text-[#8A6E22]">{state.message}</span>
           )}
         </div>
       </form>

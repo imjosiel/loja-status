@@ -80,7 +80,7 @@ export function CategoriesClient({
               {pending ? "Adicionando..." : "Adicionar"}
             </button>
             {state.message && (
-              <span className="text-[11px] font-semibold text-[#8A6A1F]">{state.message}</span>
+              <span className="text-[11px] font-semibold text-[#8A6E22]">{state.message}</span>
             )}
           </div>
         </form>
@@ -125,13 +125,13 @@ function CategoryRow({
             <button
               type="submit"
               disabled={pending}
-              className="cursor-pointer rounded-full border border-[#E4DCC8] px-3 py-1.5 text-[11px] font-semibold text-[#4A463A] transition-colors hover:border-[#8A6A1F] hover:text-[#8A6A1F] disabled:opacity-40"
+              className="cursor-pointer rounded-full border border-[#E4DCC8] px-3 py-1.5 text-[11px] font-semibold text-[#4A463A] transition-colors hover:border-[#8A6E22] hover:text-[#8A6E22] disabled:opacity-40"
             >
               Remover
             </button>
           )}
           {state.message && (
-            <span className="text-[10px] font-semibold text-[#8A6A1F]">{state.message}</span>
+            <span className="text-[10px] font-semibold text-[#8A6E22]">{state.message}</span>
           )}
         </div>
       </form>

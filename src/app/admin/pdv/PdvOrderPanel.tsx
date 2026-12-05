@@ -127,7 +127,7 @@ export function PdvOrderPanel({
           <button
             type="button"
             onClick={onClear}
-            className="cursor-pointer text-[10px] font-semibold text-[#8A6A1F] underline"
+            className="cursor-pointer text-[10px] font-semibold text-[#8A6E22] underline"
           >
             Limpar
           </button>
@@ -175,7 +175,7 @@ export function PdvOrderPanel({
                       type="button"
                       onClick={() => onRemove(item.key)}
                       aria-label={`Remover ${item.productName}`}
-                      className="cursor-pointer rounded-full p-1 text-[#9A927E] hover:text-[#8A6A1F]"
+                      className="cursor-pointer rounded-full p-1 text-[#9A927E] hover:text-[#8A6E22]"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -307,7 +307,7 @@ export function PdvOrderPanel({
 
         {message && (
           <p
-            className={`flex items-center gap-1.5 text-[11px] font-semibold ${lastCode ? "text-[#1F3529]" : "text-[#8A6A1F]"}`}
+            className={`flex items-center gap-1.5 text-[11px] font-semibold ${lastCode ? "text-[#1F3529]" : "text-[#8A6E22]"}`}
           >
             {lastCode && <Check className="h-3.5 w-3.5" />}
             {message}

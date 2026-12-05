@@ -89,7 +89,7 @@ export function NewVariantCard({
             type="button"
             onClick={onRemove}
             aria-label={`Remover cor ${index + 1}`}
-            className="cursor-pointer rounded-full border border-[#E4DCC8] p-1 text-[#6E6858] transition-colors hover:border-[#8A6A1F] hover:text-[#8A6A1F]"
+            className="cursor-pointer rounded-full border border-[#E4DCC8] p-1 text-[#6E6858] transition-colors hover:border-[#8A6E22] hover:text-[#8A6E22]"
           >
             <X className="h-3.5 w-3.5" />
           </button>
@@ -263,7 +263,7 @@ export function NewVariantCard({
                         onChange({ sizeRows: value.sizeRows.filter((_, i) => i !== rowIndex) })
                       }
                       aria-label={`Remover tamanho ${row.sizeLabel || rowIndex + 1}`}
-                      className="cursor-pointer rounded-md px-1 py-0.5 text-sm text-[#6E6858] hover:text-[#8A6A1F]"
+                      className="cursor-pointer rounded-md px-1 py-0.5 text-sm text-[#6E6858] hover:text-[#8A6E22]"
                     >
                       ×
                     </button>
@@ -276,7 +276,7 @@ export function NewVariantCard({
                       onChange({ sizeRows: [...value.sizeRows, { sizeLabel: "", stock: "0" }] })
                     }
                     aria-label="Adicionar tamanho"
-                    className="cursor-pointer rounded-md px-1 py-0.5 text-sm text-[#6E6858] hover:text-[#8A6A1F]"
+                    className="cursor-pointer rounded-md px-1 py-0.5 text-sm text-[#6E6858] hover:text-[#8A6E22]"
                   >
                     +
                   </button>

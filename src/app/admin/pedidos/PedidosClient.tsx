@@ -75,10 +75,10 @@ function OrderStatusPill({ status }: { status: FulfillmentStatus }) {
       : status === "SHIPPED"
         ? "border-[#3D6E9E]/50 bg-[#3D6E9E]/10 text-[#31577E]"
         : status === "CONFIRMED"
-          ? "border-[#2B4538]/40 bg-[#2B4538]/10 text-[#8A6A1F]"
+          ? "border-[#2B4538]/40 bg-[#2B4538]/10 text-[#8A6E22]"
           : status === "CANCELLED" || status === "RETURNED"
             ? "border-[#8E7FA8]/50 bg-[#8E7FA8]/10 text-[#6E5F88]"
-            : "border-[#D2AF46]/50 bg-[#D2AF46]/10 text-[#8A6A1F]";
+            : "border-[#F1DE7F]/50 bg-[#F1DE7F]/10 text-[#8A6E22]";
 
   return (
     <span className={`rounded-full border px-3 py-1 text-[11px] font-semibold ${tone}`}>
@@ -91,12 +91,12 @@ function CommissionPill({ order }: { order: OrderView }) {
   if (!order.confirmedAt) return null;
   const tone =
     order.commissionStatus === "PAYABLE"
-      ? "border-[#2B4538]/40 bg-[#2B4538]/10 text-[#8A6A1F]"
+      ? "border-[#2B4538]/40 bg-[#2B4538]/10 text-[#8A6E22]"
       : order.commissionStatus === "PAID"
         ? "border-[#2B4538]/50 bg-[#2B4538]/10 text-[#1F3529]"
         : order.commissionStatus === "REVERSED"
           ? "border-[#8E7FA8]/50 bg-[#8E7FA8]/10 text-[#6E5F88]"
-          : "border-[#D2AF46]/50 bg-[#D2AF46]/10 text-[#8A6A1F]";
+          : "border-[#F1DE7F]/50 bg-[#F1DE7F]/10 text-[#8A6E22]";
 
   return (
     <span className={`rounded-full border px-3 py-1 text-[11px] font-semibold ${tone}`}>
@@ -434,7 +434,7 @@ export function PedidosClient({ orders }: { orders: OrderView[] }) {
                           setCancelingCode(order.code);
                           setCancelReason("");
                         }}
-                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E4DCC8] px-4 py-2 text-[11px] font-semibold text-[#4A463A] transition-colors hover:border-[#8A6A1F] hover:text-[#8A6A1F]"
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E4DCC8] px-4 py-2 text-[11px] font-semibold text-[#4A463A] transition-colors hover:border-[#8A6E22] hover:text-[#8A6E22]"
                       >
                         {order.confirmedAt ? (
                           <RotateCcw className="h-3.5 w-3.5" />
@@ -457,7 +457,7 @@ export function PedidosClient({ orders }: { orders: OrderView[] }) {
                             setPostRefunded(false);
                             setPostCommission(false);
                           }}
-                          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E4DCC8] px-4 py-2 text-[11px] font-semibold text-[#4A463A] transition-colors hover:border-[#8A6A1F] hover:text-[#8A6A1F]"
+                          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E4DCC8] px-4 py-2 text-[11px] font-semibold text-[#4A463A] transition-colors hover:border-[#8A6E22] hover:text-[#8A6E22]"
                         >
                           <RotateCcw className="h-3.5 w-3.5" />
                           Troca / devolução
@@ -586,7 +586,7 @@ export function PedidosClient({ orders }: { orders: OrderView[] }) {
                           });
                           setPostSaleCode(null);
                         }}
-                        className="cursor-pointer rounded-full bg-[#8A6A1F] px-4 py-2 text-[11px] font-semibold text-white disabled:opacity-40"
+                        className="cursor-pointer rounded-full bg-[#8A6E22] px-4 py-2 text-[11px] font-semibold text-white disabled:opacity-40"
                       >
                         Registrar
                       </button>
@@ -615,7 +615,7 @@ export function PedidosClient({ orders }: { orders: OrderView[] }) {
                         void cancelOrderAction(order.code, cancelReason);
                         setCancelingCode(null);
                       }}
-                      className="cursor-pointer rounded-full bg-[#8A6A1F] px-4 py-2 text-[11px] font-semibold text-white"
+                      className="cursor-pointer rounded-full bg-[#8A6E22] px-4 py-2 text-[11px] font-semibold text-white"
                     >
                       Confirmar cancelamento
                     </button>

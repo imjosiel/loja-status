@@ -150,7 +150,7 @@ export function CommissionRulesClient({
             {saving ? "Salvando..." : "Salvar regras"}
           </button>
           {message && (
-            <span className="text-[11px] font-semibold text-[#8A6A1F]">{message}</span>
+            <span className="text-[11px] font-semibold text-[#8A6E22]">{message}</span>
           )}
         </div>
       </div>
@@ -182,7 +182,7 @@ export function CommissionRulesClient({
             Pix com QR Code (Asaas)
           </label>
           {!gatewayConfigured && (
-            <p className="text-[10px] text-[#8A6A1F]">
+            <p className="text-[10px] text-[#8A6E22]">
               Credenciais do Asaas ausentes — o Pix não aparecerá na vitrine mesmo marcado.
             </p>
           )}
@@ -211,7 +211,7 @@ export function CommissionRulesClient({
             {checkoutSaving ? "Salvando..." : "Salvar checkout"}
           </button>
           {checkoutMessage && (
-            <span className="text-[11px] font-semibold text-[#8A6A1F]">{checkoutMessage}</span>
+            <span className="text-[11px] font-semibold text-[#8A6E22]">{checkoutMessage}</span>
           )}
         </div>
       </div>

@@ -30,10 +30,14 @@ describe("deriveAtmosphere", () => {
   });
 
   it("mantém tema escuro para tons saturados e médios", () => {
-    for (const hex of ["#2B4538", "#D2AF46", "#4F6B4A", "#A36A3E", "#B3684E", "#8FA189"]) {
+    for (const hex of ["#2B4538", "#4F6B4A", "#A36A3E", "#B3684E", "#8FA189"]) {
       const atmosphere = deriveAtmosphere(hex);
       expect(atmosphere.isLightTheme, hex).toBe(false);
     }
+  });
+
+  it("mantém tema claro para amarelo claro da marca", () => {
+    expect(deriveAtmosphere("#F1DE7F").isLightTheme).toBe(true);
   });
 
   it("usa o fallback claro para cor inválida", () => {

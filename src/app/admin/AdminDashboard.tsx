@@ -82,7 +82,7 @@ function CommissionChart({ orders }: { orders: readonly OrderView[] }) {
   }, [orders]);
 
   const max = Math.max(1, ...days.map((day) => day.value));
-  const palette = ["#7A3B4B", "#A8624C", "#4F6B4A", "#D2AF46", "#8A6E9E", "#A86F50", "#6E8B7A"];
+  const palette = ["#7A3B4B", "#A8624C", "#4F6B4A", "#AF7F3B", "#8A6E9E", "#A86F50", "#6E8B7A"];
 
   return (
     <div className={`${PANEL} p-5 sm:p-6`}>
@@ -126,7 +126,7 @@ function StatusBreakdown({ orders }: { orders: readonly OrderView[] }) {
   const segments = [
     {
       label: "Aguardando confirmação",
-      color: "#D2AF46",
+      color: "#AF7F3B",
       count: orders.filter((o) => o.status === "SENT_TO_WHATSAPP").length,
     },
     {

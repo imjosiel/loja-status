@@ -37,7 +37,7 @@ export function StorageClient({
 
       {error ? (
         <div className={`${PANEL} p-6`}>
-          <p className="text-sm font-semibold text-[#8A6A1F]">Configuração pendente</p>
+          <p className="text-sm font-semibold text-[#8A6E22]">Configuração pendente</p>
           <p className="mt-2 text-xs text-[#4A463A]">{error}</p>
           <p className="mt-3 text-[11px] leading-relaxed text-[#6E6858]">
             Cadastre `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`,
@@ -101,7 +101,7 @@ export function StorageClient({
             </div>
 
             {state.message && (
-              <p className="mt-3 text-[11px] font-semibold text-[#8A6A1F]">{state.message}</p>
+              <p className="mt-3 text-[11px] font-semibold text-[#8A6E22]">{state.message}</p>
             )}
           </form>
         </>

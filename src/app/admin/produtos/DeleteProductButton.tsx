@@ -29,7 +29,7 @@ export function DeleteProductButton({
       {confirming ? (
         <form action={formAction} className="flex flex-wrap items-center gap-2">
           <input type="hidden" name="slug" value={slug} />
-          <span className="text-[10px] font-semibold text-[#8A6A1F]">
+          <span className="text-[10px] font-semibold text-[#8A6E22]">
             Excluir definitivamente? Os itens vendidos saem dos pedidos. Não pode ser desfeito.
           </span>
           <button
@@ -57,7 +57,7 @@ export function DeleteProductButton({
         </button>
       )}
       {state.message && (
-        <span className="text-[10px] font-semibold text-[#8A6A1F]">{state.message}</span>
+        <span className="text-[10px] font-semibold text-[#8A6E22]">{state.message}</span>
       )}
     </div>
   );

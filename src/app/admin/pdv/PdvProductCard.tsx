@@ -105,7 +105,7 @@ export function PdvProductCard({
             className={`relative inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
               justAdded
                 ? "border-[#2B4538] bg-[#2B4538] text-white"
-                : "border-[#2B4538]/60 bg-white text-[#8A6A1F] hover:bg-[#2B4538]/10"
+                : "border-[#2B4538]/60 bg-white text-[#8A6E22] hover:bg-[#2B4538]/10"
             }`}
           >
             {justAdded ? (

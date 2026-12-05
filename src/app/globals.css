@@ -1,14 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --bg-cream: #faf3eb;
-  --bg-sand: #f1e4d5;
-  --bg-latte: #e4d0bc;
-  --ink-espresso: #1F3529;
-  --ink-mocha: #6e4b3a;
-  --ink-muted: #9a7865;
-  --accent-rosegold: #c58f70;
-  --accent-copper: #a86f50;
+  --bg-cream: #f7f1e6;
+  --bg-sand: #efe9dc;
+  --bg-latte: #e4dcc8;
+  /* Verde profundo do Linktree oficial da Loja Status. */
+  --ink-espresso: #284737;
+  --ink-mocha: #5f5b50;
+  --ink-muted: #9a927e;
+  /* Dourado escuro para texto sobre creme (contraste AA). */
+  --accent-rosegold: #8a6e22;
+  --accent-copper: #af7f3b;
+  /* Amarelo claro do Linktree — usar só sobre superfícies escuras. */
+  --gold-bright: #f1de7f;
 }
 
 @theme inline {
@@ -20,6 +24,7 @@
   --color-muted: var(--ink-muted);
   --color-rosegold: var(--accent-rosegold);
   --color-copper: var(--accent-copper);
+  --color-gold: var(--gold-bright);
   --font-serif: var(--font-cormorant), Georgia, serif;
   --font-sans: var(--font-jakarta), system-ui, sans-serif;
 }
