@@ -33,7 +33,7 @@ export default function PoliciesPage() {
 
         <header className="mt-6">
           <p className="text-[10px] font-semibold tracking-[0.2em] text-copper uppercase">
-            Status Store
+            Loja Status
           </p>
           <h1 className="mt-2 font-serif text-4xl font-semibold">Compra, troca e privacidade</h1>
           <p className="mt-2 text-xs text-muted">Última atualização: 20/11/2026</p>
@@ -87,7 +87,7 @@ export default function PoliciesPage() {
           <section className={GLASS}>
             <h2 className="font-serif text-xl font-semibold">Entrega</h2>
             <p className="mt-2 text-[12px] leading-relaxed text-mocha">
-              Enviamos para todo o Rio Grande do Sul. O prazo e o valor do frete são
+              Enviamos para todo o Brasil. O prazo e o valor do frete são
               informados no WhatsApp antes da confirmação do pedido. A loja não realiza
               cobranças automáticas nem assinaturas.
             </p>
@@ -104,8 +104,10 @@ export default function PoliciesPage() {
             </p>
             <p className="mt-2 text-[12px] leading-relaxed text-mocha">
               Os registros de pedido ficam no banco da loja e são usados para emissão de nota
-              fiscal e controle de estoque. Você pode pedir acesso, correção ou exclusão dos
-              seus dados a qualquer momento pelo contato abaixo.
+              fiscal e controle de estoque. Também utilizamos o Meta Pixel para medir visitas e
+              campanhas; ele não identifica você diretamente. Você pode pedir acesso, correção
+              ou exclusão dos seus dados a qualquer momento pelo contato abaixo. Consulte também
+              os <Link href="/termos" className="font-semibold text-copper underline">Termos de uso</Link>.
             </p>
           </section>
 
