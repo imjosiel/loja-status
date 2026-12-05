@@ -1,15 +1,27 @@
 import Link from "next/link";
 import { ArrowLeft, Mail, MessageCircle, ShieldCheck } from "lucide-react";
 
+import { listActiveStoreContacts } from "@/lib/contactStore";
+import {
+  defaultStoreContact,
+  formatPhoneDisplay,
+  groupStoreContacts,
+  whatsappUrl,
+} from "@/domain/store-contacts";
 import { storeInfo, hasLegalInfo } from "@/lib/storeInfo";
+
+export const instant = false;
 
 const GLASS =
   "rounded-[22px] border border-white/70 bg-white/55 p-5 shadow-[0_14px_45px_-24px_rgba(59,35,22,0.35)] backdrop-blur-xl sm:p-6";
 
-export default function PoliciesPage() {
-  const whatsappHref = storeInfo.whatsapp
-    ? `https://wa.me/${storeInfo.whatsapp}`
-    : "/";
+export default async function PoliciesPage() {
+  const contacts = await listActiveStoreContacts();
+  const defaultContact = defaultStoreContact(contacts);
+  const whatsappHref = whatsappUrl(
+    defaultContact?.phone || storeInfo.whatsapp,
+    "Olá! Gostaria de atendimento."
+  );
 
   return (
     <main className="relative min-h-screen bg-cream px-4 py-8 text-espresso sm:px-8">
@@ -135,6 +147,44 @@ export default function PoliciesPage() {
                 <dd>{storeInfo.phone || "A preencher"}</dd>
               </div>
             </dl>
+
+            {contacts.length > 0 && (
+              <div className="mt-6 border-t border-latte pt-5">
+                <h3 className="font-serif text-lg font-semibold">Canais de atendimento</h3>
+                <div className="mt-3 space-y-4">
+                  {groupStoreContacts(contacts).map((group) => (
+                    <div key={group.group}>
+                      <p className="text-[10px] font-semibold tracking-[0.18em] text-copper uppercase">
+                        {group.group}
+                      </p>
+                      <ul className="mt-2 space-y-2">
+                        {group.items.map((contact) => (
+                          <li key={contact.id}>
+                            <a
+                              href={whatsappUrl(
+                                contact.phone,
+                                "Olá! Gostaria de atendimento."
+                              )}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-latte bg-cream/70 px-3.5 py-2.5 text-[12px] font-semibold text-espresso transition-colors hover:border-rosegold"
+                            >
+                              <span>
+                                {contact.name}
+                                {contact.role ? ` · ${contact.role}` : ""}
+                              </span>
+                              <span className="tabular-price font-medium text-mocha">
+                                {formatPhoneDisplay(contact.phone)}
+                              </span>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             <div className="mt-5 flex flex-wrap gap-2">
               <a

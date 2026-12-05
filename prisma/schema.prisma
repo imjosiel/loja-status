@@ -95,6 +95,26 @@ model Customer {
   updatedAt       DateTime @updatedAt
 }
 
+/** Contatos profissionais exibidos na vitrine (vendedoras e setores). */
+model StoreContact {
+  id                  String   @id @default(cuid())
+  name                String
+  role                String?
+  /** Ex.: Vendas, Atendimento, Financeiro. */
+  group               String
+  /** Somente dígitos, com DDI (ex.: 5554999999999). */
+  phone               String
+  description         String?
+  sortOrder           Int      @default(0)
+  isActive            Boolean  @default(true)
+  /** Contato preselecionado ao enviar a sacola pelo WhatsApp. */
+  isDefaultForOrders  Boolean  @default(false)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  @@index([group, sortOrder])
+}
+
 model StorageSetting {
   id         String   @id @default(cuid())
   limitBytes Int      @default(1073741824) // 1 GB por loja

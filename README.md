@@ -12,6 +12,7 @@ A cor da peça troca a atmosfera cromática da página. O verde oliva profundo e
 - **PDV:** grade de peças, carrinho por unidade, desconto por peça ou no pedido em R$ ou %, resumo com itens/desconto/subtotal/taxas/total.
 - **Financeiro:** comissão configurável por origem da venda, eventos de recebimento/estorno, relatório do super admin, CSV e nota fiscal manual.
 - **Clientes:** cadastro por CPF/CNPJ (mascarado na interface) com histórico de pedidos.
+- **Contatos da loja:** diretório público por setor e vendedora, com escolha do destinatário na sacola.
 - **Pagamentos:** Pix com split via Asaas e webhook idempotente — preparado, mas desligado por padrão; o checkout padrão é WhatsApp (`wa.me`, sem API paga).
 
 ## Stack

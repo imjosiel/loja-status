@@ -1,15 +1,21 @@
 import Link from "next/link";
 import { ArrowLeft, FileText } from "lucide-react";
 
+import { listActiveStoreContacts } from "@/lib/contactStore";
+import { defaultStoreContact, whatsappUrl } from "@/domain/store-contacts";
 import { storeInfo } from "@/lib/storeInfo";
+
+export const instant = false;
 
 const GLASS =
   "rounded-[22px] border border-white/70 bg-white/55 p-5 shadow-[0_14px_45px_-24px_rgba(59,35,22,0.35)] backdrop-blur-xl sm:p-6";
 
-export default function TermosPage() {
-  const whatsappHref = storeInfo.whatsapp
-    ? `https://wa.me/${storeInfo.whatsapp}`
-    : "/";
+export default async function TermosPage() {
+  const contacts = await listActiveStoreContacts();
+  const whatsappHref = whatsappUrl(
+    defaultStoreContact(contacts)?.phone || storeInfo.whatsapp,
+    "Olá! Gostaria de atendimento."
+  );
 
   return (
     <main className="relative min-h-screen bg-cream px-4 py-8 text-espresso sm:px-8">

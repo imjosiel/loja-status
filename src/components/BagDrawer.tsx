@@ -18,9 +18,23 @@ import { useBag } from "@/context/BagContext";
 import { formatBRL } from "@/lib/money";
 import { getOrderCode } from "@/lib/bagStore";
 import type { CheckoutSettings } from "@/lib/checkoutSettings";
+import {
+  defaultStoreContact,
+  groupStoreContacts,
+  whatsappUrl,
+  type StoreContactLike,
+} from "@/domain/store-contacts";
 import { createPixChargeAction } from "@/checkout-actions";
 
-export function BagDrawer({ checkout }: { checkout: CheckoutSettings }) {
+export function BagDrawer({
+  checkout,
+  contacts = [],
+  fallbackPhone = "",
+}: {
+  checkout: CheckoutSettings;
+  contacts?: StoreContactLike[];
+  fallbackPhone?: string;
+}) {
   const {
     items,
     isOpen,
@@ -35,6 +49,9 @@ export function BagDrawer({ checkout }: { checkout: CheckoutSettings }) {
   } = useBag();
 
   const [customerName, setCustomerName] = useState("");
+  const [selectedContactId, setSelectedContactId] = useState(
+    () => defaultStoreContact(contacts)?.id ?? ""
+  );
   const [customerDocument, setCustomerDocument] = useState("");
   const [copied, setCopied] = useState(false);
   const [pixQr, setPixQr] = useState<{ encodedImage: string; payload: string } | null>(null);
@@ -75,9 +92,13 @@ export function BagDrawer({ checkout }: { checkout: CheckoutSettings }) {
     }
   };
 
-  const whatsappHref = `https://wa.me/?text=${encodeURIComponent(
+  const selectedContact =
+    contacts.find((contact) => contact.id === selectedContactId) ??
+    defaultStoreContact(contacts);
+  const whatsappHref = whatsappUrl(
+    selectedContact?.phone || fallbackPhone,
     buildOrderSummaryText(customerName)
-  )}`;
+  );
 
   const whatsappButton = checkout.whatsappEnabled ? (
     <a
@@ -286,6 +307,39 @@ export function BagDrawer({ checkout }: { checkout: CheckoutSettings }) {
                       className="mt-1.5 w-full rounded-xl border border-latte bg-cream px-3.5 py-2.5 text-sm text-espresso placeholder:text-muted/70 focus:border-rosegold"
                     />
                   </div>
+
+                  {contacts.length > 0 && (
+                    <div className="mb-3.5">
+                      <label
+                        htmlFor="bag-recipient"
+                        className="block text-xs font-medium text-mocha"
+                      >
+                        Enviar pedido para
+                      </label>
+                      <select
+                        id="bag-recipient"
+                        value={selectedContact?.id ?? ""}
+                        onChange={(event) => setSelectedContactId(event.target.value)}
+                        className="mt-1.5 w-full rounded-xl border border-latte bg-cream px-3.5 py-2.5 text-sm text-espresso focus:border-rosegold"
+                      >
+                        {groupStoreContacts(contacts).map((group) => (
+                          <optgroup key={group.group} label={group.group}>
+                            {group.items.map((contact) => (
+                              <option key={contact.id} value={contact.id}>
+                                {contact.name}
+                                {contact.role ? ` · ${contact.role}` : ""}
+                              </option>
+                            ))}
+                          </optgroup>
+                        ))}
+                      </select>
+                      {selectedContact?.description && (
+                        <p className="mt-1 text-[11px] text-muted">
+                          {selectedContact.description}
+                        </p>
+                      )}
+                    </div>
+                  )}
 
                   {checkout.pixGatewayEnabled && (
                     <div>

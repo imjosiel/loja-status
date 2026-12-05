@@ -53,6 +53,11 @@ Detalhes de implementação **não aparecem na tela** — ficam apenas neste doc
   `/admin/clientes` mostra o documento **mascarado** (`maskDocument`), nunca completo. CPF é dado
   pessoal sensível (LGPD): não aparece em log nem em relatório, e a política em `/politicas` deve
   cobrir esse tratamento.
+- **Contatos profissionais (migration `store_contacts`):** `StoreContact` guarda nome, função,
+  setor, WhatsApp (somente dígitos com DDI), observação, ordem, visibilidade e um único contato
+  padrão para pedidos. São números profissionais da loja, exibidos publicamente na vitrine e em
+  `/politicas`. O admin comum pode gerenciá-los em `/admin/contatos`; sem contatos ativos, o
+  sistema usa `NEXT_PUBLIC_STORE_WHATSAPP` como fallback.
 - **Checkout/Asaas:** `CheckoutSetting` (singleton, migration `20261123171622_checkout_settings`)
   guarda `pixGatewayEnabled` (default `false`), `whatsappEnabled` (default `true`) e
   `preferredMethod` (default `WHATSAPP`). `Order.gatewayPaymentId` guarda a cobrança. Cliente em

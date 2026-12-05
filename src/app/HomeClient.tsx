@@ -3,20 +3,27 @@
 import React, { useMemo, useState } from "react";
 import { Category, Product } from "@/types/store";
 import type { CheckoutSettings } from "@/lib/checkoutSettings";
+import { defaultStoreContact, type StoreContactLike } from "@/domain/store-contacts";
 import { HeroOrbitalShowcase } from "@/components/HeroOrbitalShowcase";
 import { EditorialCatalog } from "@/components/EditorialCatalog";
 import { BrandEssenceSection } from "@/components/BrandEssenceSection";
 import { BagDrawer } from "@/components/BagDrawer";
+import { StoreContactMenu } from "@/components/StoreContactMenu";
 
 export function HomeClient({
   products,
   categories,
   checkout,
+  contacts,
+  fallbackPhone = "",
 }: {
   products: Product[];
   categories: Category[];
   checkout: CheckoutSettings;
+  contacts: StoreContactLike[];
+  fallbackPhone?: string;
 }) {
+  const questionPhone = defaultStoreContact(contacts)?.phone || fallbackPhone;
   const heroProducts = useMemo(
     () => products.filter((p) => p.featuredInHero),
     [products]
@@ -51,11 +58,13 @@ export function HomeClient({
         products={products}
         categories={categories}
         inspectedRequest={inspectedRequest}
+        whatsappPhone={questionPhone}
       />
 
       <BrandEssenceSection />
 
-      <BagDrawer checkout={checkout} />
+      <StoreContactMenu contacts={contacts} fallbackPhone={fallbackPhone} />
+      <BagDrawer checkout={checkout} contacts={contacts} fallbackPhone={fallbackPhone} />
     </main>
   );
 }

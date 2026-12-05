@@ -19,12 +19,14 @@ import type { Category } from "@/types/store";
 import { CategorySlug, Product, ProductVariant } from "@/types/store";
 import { useBag } from "@/context/BagContext";
 import { liveStock } from "@/domain/stock";
+import { whatsappUrl } from "@/domain/store-contacts";
 import { useStockLevels } from "@/lib/useStock";
 
 interface EditorialCatalogProps {
   products: Product[];
   categories: Category[];
   inspectedRequest: { productId: string; variantId?: string; nonce: number } | null;
+  whatsappPhone?: string;
 }
 
 type ViewMode = "carousel" | "grid";
@@ -33,6 +35,7 @@ export function EditorialCatalog({
   products,
   categories,
   inspectedRequest,
+  whatsappPhone = "",
 }: EditorialCatalogProps) {
   const { addItem } = useBag();
   const stockLevels = useStockLevels();
@@ -329,7 +332,8 @@ export function EditorialCatalog({
                     variant.stocks.find((s) => s.sizeLabel === chosenSize)?.stock ?? 0
                   );
 
-                  const whatsappQuestionText = encodeURIComponent(
+                  const whatsappQuestionHref = whatsappUrl(
+                    whatsappPhone,
                     `Olá, Loja Status! Tenho interesse na peça *${detailProduct.name}* na cor *${variant.colorName}* (Tam ${chosenSize}). Poderia me ajudar?`
                   );
 
@@ -574,7 +578,7 @@ export function EditorialCatalog({
                           </button>
 
                           <a
-                            href={`https://wa.me/?text=${whatsappQuestionText}`}
+                            href={whatsappQuestionHref}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-latte bg-sand/60 px-6 py-4 text-sm font-semibold text-espresso transition-all duration-200 hover:-translate-y-0.5 hover:border-rosegold"

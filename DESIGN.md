@@ -20,16 +20,21 @@ Nunca usamos cinzas neutros frios nem cores neon saturadas. Toda superfície sec
 
 ### Tokens Base
 
+Fonte: Linktree oficial (https://linktr.ee/lojastatusonline), extraído em 05/12/2026 — a referência mais fiel da marca em uso.
+
 | Token | Hex | Uso |
 |---|---|---|
 | `--bg-cream` | `#F7F1E6` | Fundo principal editorial |
 | `--bg-sand` | `#EFE9DC` | Superfícies sutis e divisórias |
 | `--bg-latte` | `#E4DCC8` | Bordas orgânicas e pílulas |
-| `--ink-espresso` | `#12100C` | Texto primário e títulos |
-| `--ink-mocha` | `#6E6858` | Texto secundário tonalizado |
+| `--ink-espresso` | `#284737` | Texto primário, títulos e verde institucional |
+| `--ink-mocha` | `#5F5B50` | Texto secundário tonalizado |
 | `--ink-muted` | `#9A927E` | Metadados e estados inativos |
-| `--accent-gold` | `#D2AF46` | Destaques, indicadores ativos e foco |
-| `--brand-green` | `#2B4538` | Acento institucional, botões e sucesso |
+| `--gold-bright` | `#F1DE7F` | Botões e detalhes sobre verde profundo |
+| `--accent-rosegold` | `#8A6E22` | Dourado escuro para texto/bordas sobre creme (AA) |
+| `--accent-copper` | `#AF7F3B` | Dourado do site oficial, para gráficos e acentos |
+
+O amarelo claro `#F1DE7F` não deve ser usado como texto sobre creme — contraste insuficiente. Nesses casos, usar `#8A6E22`.
 
 ### Atmosferas Cromáticas do Hero (Por Peça / Variação)
 

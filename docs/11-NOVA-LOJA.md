@@ -79,7 +79,8 @@ Na Vercel, faça o deploy do repositório. O `build` já roda `prisma generate`.
    - A imagem é recortada no navegador e vai para o R2.
    - A cor da amostra sugere a atmosfera da peça; os pickers podem ser ajustados.
 3. **Identidade e políticas**: preencha as `NEXT_PUBLIC_STORE_*`. A página `/politicas` usa esses dados (decreto 7.962/2013).
-4. **Armazenamento** (`/admin/armazenamento`): confira a cota padrão de 1 GB e ajuste se necessário.
+4. **Contatos da loja** (`/admin/contatos`): cadastre os números profissionais de atendimento, vendedoras e setores. Marque um contato ativo como padrão para receber a sacola. Sem contatos, vale o fallback `NEXT_PUBLIC_STORE_WHATSAPP`.
+5. **Armazenamento** (`/admin/armazenamento`): confira a cota padrão de 1 GB e ajuste se necessário.
 
 ## 6. Ajustes de negócio (opcional)
 
@@ -118,6 +119,6 @@ Padrões: WhatsApp ligado, Pix desligado, preferencial WhatsApp — a loja funci
 - [ ] `prisma migrate deploy` aplicado
 - [ ] Primeiro login virou super admin
 - [ ] Categorias e produtos cadastrados
-- [ ] Dados legais e WhatsApp preenchidos
+- [ ] Dados legais preenchidos e contatos profissionais cadastrados
 - [ ] Gateway desligado (ou configurado e testado em sandbox)
 - [ ] `npm run verify` e `npm run test:e2e` passando
