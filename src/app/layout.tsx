@@ -20,15 +20,33 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://lojastatus.hidrasistemas.com.br"),
   title: "Loja Status — Grandes marcas, produtos originais",
   description:
     "Mais de 40 anos vestindo histórias. Grandes marcas, produtos originais e envio para todo o Brasil. Escolha sua peça e finalize com atendimento próximo.",
   openGraph: {
-    title: "Loja Status — Grandes marcas, produtos originais",
+    title: "Loja Status",
     description:
       "São Francisco de Assis · RS. Peças selecionadas, atendimento de perto e envio para todo o Brasil.",
+    url: "https://lojastatus.hidrasistemas.com.br",
+    siteName: "Loja Status",
     locale: "pt_BR",
     type: "website",
+    images: [
+      {
+        url: "/og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Loja Status — Grandes marcas, produtos originais",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Loja Status",
+    description:
+      "São Francisco de Assis · RS. Peças selecionadas, atendimento de perto e envio para todo o Brasil.",
+    images: ["/og.jpg"],
   },
 };
 

@@ -43,7 +43,7 @@ export function EditorialCatalog({
     liveStock(stockLevels.levels, variantId, sizeLabel, fallback);
 
   const [activeCategory, setActiveCategory] = useState<CategorySlug>("todas");
-  const [viewMode, setViewMode] = useState<ViewMode>("carousel");
+  const [viewMode, setViewMode] = useState<ViewMode>("grid");
   const [carouselIndex, setCarouselIndex] = useState(0);
   const [detailProductId, setDetailProductId] = useState<string | null>(null);
   const [zoomedDetail, setZoomedDetail] = useState(false);
@@ -283,19 +283,6 @@ export function EditorialCatalog({
               >
                 <button
                   type="button"
-                  onClick={() => setViewMode("carousel")}
-                  aria-pressed={viewMode === "carousel"}
-                  className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200 ${
-                    viewMode === "carousel"
-                      ? "bg-espresso text-cream shadow-sm"
-                      : "text-mocha hover:text-espresso"
-                  }`}
-                >
-                  <GalleryHorizontal className="h-3.5 w-3.5" strokeWidth={2} />
-                  <span>Passarela</span>
-                </button>
-                <button
-                  type="button"
                   onClick={() => setViewMode("grid")}
                   aria-pressed={viewMode === "grid"}
                   className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200 ${
@@ -306,6 +293,19 @@ export function EditorialCatalog({
                 >
                   <LayoutGrid className="h-3.5 w-3.5" strokeWidth={2} />
                   <span>Grade</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode("carousel")}
+                  aria-pressed={viewMode === "carousel"}
+                  className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200 ${
+                    viewMode === "carousel"
+                      ? "bg-espresso text-cream shadow-sm"
+                      : "text-mocha hover:text-espresso"
+                  }`}
+                >
+                  <GalleryHorizontal className="h-3.5 w-3.5" strokeWidth={2} />
+                  <span>Passarela</span>
                 </button>
               </div>
             )}
